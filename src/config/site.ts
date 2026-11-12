@@ -1,5 +1,4 @@
 export type NavItem = { key: "home" | "about" | "portfolio"; href: string };
-export type ExperienceItem = { key: "web" | "mobile"; value: string };
 export type SocialItem = {
   name: string;
   href: string;
@@ -19,6 +18,9 @@ export const siteConfig = {
 
   // Real person — used for the `authors` metadata field.
   author: "Bohdan Zhylko",
+
+  // Approximate career start; the month and day have not been specified.
+  experienceStartYear: 2023,
 
   // Featured tech (language-neutral proper nouns).
   stack: ["Flutter", "Dart", "React", "Next.js", "TypeScript"],
@@ -59,6 +61,19 @@ export const siteConfig = {
       "React Hook Form",
       "React Router",
     ],
+    websites: [
+      "WordPress",
+      "WooCommerce",
+      "Astra",
+      "PHP",
+      "SQL",
+      "Gutenberg",
+      "ACF",
+      "Contact Form 7",
+      "WPForms",
+      "Yoast SEO",
+      "Rank Math",
+    ],
     tools: [
       "Git",
       "GitHub",
@@ -75,13 +90,6 @@ export const siteConfig = {
       "Jira",
     ],
   },
-
-  // Experience tracks (About page). `value` is a language-neutral duration;
-  // the unit/label/description live in messages/*.
-  experience: [
-    { key: "web", value: "3+" },
-    { key: "mobile", value: "1.5+" },
-  ] as ExperienceItem[],
 
   nav: [
     { key: "home", href: "/" },
