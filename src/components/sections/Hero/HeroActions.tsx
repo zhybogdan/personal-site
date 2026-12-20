@@ -2,15 +2,12 @@
 
 import { useTranslations } from "next-intl";
 
-import { siteConfig } from "@/config/site";
 import Button from "@/components/ui/Button/Button";
-import { useCopyEmail } from "@/lib/useCopyEmail";
-import { cn } from "@/lib/cn";
+import ContactPanel from "@/components/ui/ContactPanel/ContactPanel";
 import styles from "./heroActions.module.scss";
 
 export default function HeroActions() {
   const t = useTranslations("hero");
-  const { copied, copyEmail } = useCopyEmail();
 
   return (
     <div className={styles.actions}>
@@ -18,21 +15,7 @@ export default function HeroActions() {
         {t("cta")}
       </Button>
 
-      <span className={styles.contactWrap}>
-        <a
-          className={cn(styles.contact, "hover-cursor")}
-          href={`mailto:${siteConfig.email}`}
-          onClick={copyEmail}
-        >
-          {t("ctaContact")}
-        </a>
-        <span
-          className={cn(styles.copied, copied && styles.copiedShow)}
-          aria-live="polite"
-        >
-          {copied ? t("emailCopied") : ""}
-        </span>
-      </span>
+      <ContactPanel />
     </div>
   );
 }
