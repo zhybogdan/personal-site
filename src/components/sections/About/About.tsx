@@ -7,12 +7,14 @@ import { siteConfig } from "@/config/site";
 import Tag from "@/components/ui/Tag/Tag";
 import HeroActions from "@/components/sections/Hero/HeroActions";
 import { useReveal } from "@/lib/useReveal";
+import { useExperienceYears } from "@/lib/useExperienceYears";
 import styles from "./about.module.scss";
 
-const STACK_GROUPS = ["mobile", "web", "tools"] as const;
+const STACK_GROUPS = ["mobile", "web", "websites", "tools"] as const;
 
 export default function About() {
   const t = useTranslations("about");
+  const years = useExperienceYears();
   const rootRef = useRef<HTMLDivElement>(null);
   useReveal(rootRef);
 
@@ -27,30 +29,24 @@ export default function About() {
         <p className={styles.intro_text}>{t("intro.p3")}</p>
       </section>
 
-      {/* --- Experience tracks --- */}
+      {/* --- Combined experience --- */}
       <section className={styles.block}>
         <h2 className={styles.block_heading} data-reveal>
           {t("experience.heading")}
         </h2>
-        <div className={styles.tracks}>
-          {siteConfig.experience.map((item) => (
-            <div className={styles.track} key={item.key} data-reveal>
-              <span className={styles.track_value}>
-                {item.value}
-                <span className={styles.track_unit}>
-                  {t(`experience.${item.key}.unit`)}
-                </span>
-              </span>
-              <div className={styles.track_body}>
-                <p className={styles.track_label}>
-                  {t(`experience.${item.key}.label`)}
-                </p>
-                <p className={styles.track_desc}>
-                  {t(`experience.${item.key}.desc`)}
-                </p>
-              </div>
-            </div>
-          ))}
+        <div className={styles.track} data-reveal>
+          <span className={styles.track_value}>
+            {years === null ? siteConfig.experienceStartYear : `${years}+`}
+            <span className={styles.track_unit}>
+              {years === null
+                ? t("experience.since")
+                : t("experience.unit", { years })}
+            </span>
+          </span>
+          <div>
+            <p className={styles.track_label}>{t("experience.label")}</p>
+            <p className={styles.track_desc}>{t("experience.desc")}</p>
+          </div>
         </div>
       </section>
 

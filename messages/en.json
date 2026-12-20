@@ -17,8 +17,8 @@
       ]
     },
     "portfolio": {
-      "title": "Portfolio · Mobile & Web Apps",
-      "description": "Selected work: mobile & web apps, commercial and personal projects."
+      "title": "Projects · Mobile & Web",
+      "description": "Public projects and experience building mobile and web applications."
     },
     "about": {
       "title": "About · Software Engineer",
@@ -31,11 +31,10 @@
     "stackMore": "…and other fun stuff",
     "greeting": "Hello, humanity!",
     "introBuild": "I build <typed></typed> — from idea to launch.",
-    "introExperience": "A developer with 3+ years of experience across mobile and web.",
+    "introExperience": "A developer with {years}+ {years, plural, one {year} other {years}} of development experience.",
+    "introSince": "Building websites and apps since {year}.",
     "introApproach": "I care about clean architecture, smooth UX, and products that ship and last.",
     "cta": "My work",
-    "ctaContact": "Get in touch",
-    "emailCopied": "Email copied ✓",
     "photoAlt": "A photo of me",
     "typed": [
       "mobile apps",
@@ -44,6 +43,20 @@
       "Flutter apps",
       "MVPs"
     ]
+  },
+  "contact": {
+    "trigger": "Discuss a project",
+    "eyebrow": "From idea to conversation",
+    "title": "Let's talk",
+    "description": "Have an idea, a brief, or a question? Send a few words wherever you prefer to chat.",
+    "close": "Close contact options",
+    "telegram": { "label": "Telegram", "hint": "Open a chat" },
+    "email": { "label": "Email", "hint": "Start an email" },
+    "copy": "Copy email",
+    "copyLabel": "Copy email address",
+    "copied": "Copied",
+    "copySuccess": "Email address copied.",
+    "copyError": "Couldn't copy. Select the address and copy it manually."
   },
   "a11y": {
     "skipToContent": "Skip to content",
@@ -54,32 +67,27 @@
   "nav": {
     "home": "Home",
     "about": "About",
-    "portfolio": "Portfolio"
+    "portfolio": "Projects"
   },
   "about": {
     "title": "About",
     "intro": {
       "heading": "Coffee, code, and a little magic.",
-      "p1": "I love the part of a product people actually touch. For 3+ years I've been building web interfaces, and for the last year and a half — mobile apps with Flutter too. (just don't break it)",
+      "p1": "I love the part of a product people actually touch. I work on usable interfaces for websites, web apps, and mobile products.",
       "p3": "The tool itself is a detail, really. PHP, .NET — whatever the stack, with AI you can find your footing fast."
     },
     "experience": {
       "heading": "Experience",
-      "web": {
-        "unit": "years",
-        "label": "Web · Frontend",
-        "desc": "React, Next.js and the whole web zoo — from simple landing pages to full dashboards."
-      },
-      "mobile": {
-        "unit": "years",
-        "label": "Mobile",
-        "desc": "Flutter & Dart — cross-platform apps, from idea to store."
-      }
+      "unit": "{years, plural, one {year} other {years}}",
+      "since": "started building",
+      "label": "Development experience",
+      "desc": "I build landing pages, online stores, dashboards, and apps for iOS and Android. I work on everything users see and interact with: from page structure and navigation to forms, account areas, and service integrations."
     },
     "stack": {
       "heading": "What I work with",
       "mobile": "Mobile",
       "web": "Web",
+      "websites": "Websites & online stores",
       "tools": "Tools",
       "more": "…and more",
       "note": "I'll pick what the project needs — a new stack is no problem."
@@ -121,10 +129,13 @@
   },
   "portfolio": {
     "title": "Projects",
-    "filterAll": "All",
-    "filterLabel": "Filter projects by platform",
-    "confidentialNotice": "Project details may be altered or omitted due to confidentiality.",
-    "role": "My role",
+    "publicProjects": "Public projects",
+    "workExperience": "Work experience",
+    "sectionLabel": "Project sections",
+    "platformFilter": "Platform",
+    "allPlatforms": "All",
+    "mobileProjects": "Mobile",
+    "confidentialNotice": "These projects are under NDA. The case studies focus on my role and contributions.",
     "whatIDid": "What I did",
     "viewDetails": "View details",
     "hideDetails": "Hide details",

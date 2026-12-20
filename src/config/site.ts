@@ -1,15 +1,21 @@
 export type NavItem = { key: "home" | "about" | "portfolio"; href: string };
-export type ExperienceItem = { key: "web" | "mobile"; value: string };
 export type SocialItem = {
   name: string;
   href: string;
   icon: "telegram" | "linkedin";
 };
 
+const EMAIL = "zhylkobogdan@gmail.com";
+const TELEGRAM_URL = "https://t.me/zhy_bogdan";
+
 // Structural, language-neutral config. All display text lives in messages/*.
 export const siteConfig = {
   url: "https://shipsharp.netlify.app",
-  email: "zhylkobogdan@gmail.com",
+  email: EMAIL,
+  contactChannels: [
+    { key: "telegram", href: TELEGRAM_URL, external: true },
+    { key: "email", href: `mailto:${EMAIL}`, external: false },
+  ],
   ogImage: "/image-preview.jpg",
 
   // Brand the site publishes under (OG siteName, PWA manifest, matches the
@@ -19,6 +25,9 @@ export const siteConfig = {
 
   // Real person — used for the `authors` metadata field.
   author: "Bohdan Zhylko",
+
+  // Approximate career start; the month and day have not been specified.
+  experienceStartYear: 2023,
 
   // Featured tech (language-neutral proper nouns).
   stack: ["Flutter", "Dart", "React", "Next.js", "TypeScript"],
@@ -59,6 +68,19 @@ export const siteConfig = {
       "React Hook Form",
       "React Router",
     ],
+    websites: [
+      "WordPress",
+      "WooCommerce",
+      "Astra",
+      "PHP",
+      "SQL",
+      "Gutenberg",
+      "ACF",
+      "Contact Form 7",
+      "WPForms",
+      "Yoast SEO",
+      "Rank Math",
+    ],
     tools: [
       "Git",
       "GitHub",
@@ -76,13 +98,6 @@ export const siteConfig = {
     ],
   },
 
-  // Experience tracks (About page). `value` is a language-neutral duration;
-  // the unit/label/description live in messages/*.
-  experience: [
-    { key: "web", value: "3+" },
-    { key: "mobile", value: "1.5+" },
-  ] as ExperienceItem[],
-
   nav: [
     { key: "home", href: "/" },
     { key: "about", href: "/about" },
@@ -90,7 +105,7 @@ export const siteConfig = {
   ] as NavItem[],
 
   socials: [
-    { name: "telegram", href: "https://t.me/zhy_bogdan", icon: "telegram" },
+    { name: "telegram", href: TELEGRAM_URL, icon: "telegram" },
     {
       name: "linkedin",
       href: "https://www.linkedin.com/in/bogdanzhylko/",
