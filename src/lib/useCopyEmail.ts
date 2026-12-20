@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { siteConfig } from "@/config/site";
 
@@ -11,18 +11,32 @@ import { siteConfig } from "@/config/site";
  */
 export function useCopyEmail() {
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const copyEmail = () => {
-    navigator.clipboard
-      ?.writeText(siteConfig.email)
-      .then(() => {
-        setCopied(true);
-        if (timeoutRef.current) clearTimeout(timeoutRef.current);
-        timeoutRef.current = setTimeout(() => setCopied(false), 2000);
-      })
-      .catch(() => {});
+  useEffect(
+    () => () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    },
+    [],
+  );
+
+  const resetCopy = () => {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    setCopied(false);
+    setCopyError(false);
   };
 
-  return { copied, copyEmail };
+  const copyEmail = async () => {
+    resetCopy();
+    try {
+      await navigator.clipboard.writeText(siteConfig.email);
+      setCopied(true);
+      timeoutRef.current = setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopyError(true);
+    }
+  };
+
+  return { copied, copyError, copyEmail, resetCopy };
 }

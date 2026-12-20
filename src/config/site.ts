@@ -5,10 +5,17 @@ export type SocialItem = {
   icon: "telegram" | "linkedin";
 };
 
+const EMAIL = "zhylkobogdan@gmail.com";
+const TELEGRAM_URL = "https://t.me/zhy_bogdan";
+
 // Structural, language-neutral config. All display text lives in messages/*.
 export const siteConfig = {
   url: "https://shipsharp.netlify.app",
-  email: "zhylkobogdan@gmail.com",
+  email: EMAIL,
+  contactChannels: [
+    { key: "telegram", href: TELEGRAM_URL, external: true },
+    { key: "email", href: `mailto:${EMAIL}`, external: false },
+  ],
   ogImage: "/image-preview.jpg",
 
   // Brand the site publishes under (OG siteName, PWA manifest, matches the
@@ -98,7 +105,7 @@ export const siteConfig = {
   ] as NavItem[],
 
   socials: [
-    { name: "telegram", href: "https://t.me/zhy_bogdan", icon: "telegram" },
+    { name: "telegram", href: TELEGRAM_URL, icon: "telegram" },
     {
       name: "linkedin",
       href: "https://www.linkedin.com/in/bogdanzhylko/",

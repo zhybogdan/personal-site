@@ -35,8 +35,6 @@
     "introSince": "Building websites and apps since {year}.",
     "introApproach": "I care about clean architecture, smooth UX, and products that ship and last.",
     "cta": "My work",
-    "ctaContact": "Get in touch",
-    "emailCopied": "Email copied ✓",
     "photoAlt": "A photo of me",
     "typed": [
       "mobile apps",
@@ -45,6 +43,20 @@
       "Flutter apps",
       "MVPs"
     ]
+  },
+  "contact": {
+    "trigger": "Discuss a project",
+    "eyebrow": "From idea to conversation",
+    "title": "Let's talk",
+    "description": "Have an idea, a brief, or a question? Send a few words wherever you prefer to chat.",
+    "close": "Close contact options",
+    "telegram": { "label": "Telegram", "hint": "Open a chat" },
+    "email": { "label": "Email", "hint": "Start an email" },
+    "copy": "Copy email",
+    "copyLabel": "Copy email address",
+    "copied": "Copied",
+    "copySuccess": "Email address copied.",
+    "copyError": "Couldn't copy. Select the address and copy it manually."
   },
   "a11y": {
     "skipToContent": "Skip to content",
